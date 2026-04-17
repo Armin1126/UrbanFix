@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="complaint_categories">
+        <item>Pothole</item>
+        <item>Garbage</item>
+        <item>Water Leak</item>
+        <item>Street Light</item>
+    </string-array>
+</resources>

@@ -1,0 +1,54 @@
+[
+    {
+        "merged": "C:\\Users\\Srivatsan\\.gradle\\daemon\\8.13\\com.example.urbanfix.app-debug-44:\\drawable_bg_primary_gradient.xml.flat",
+        "source": "C:\\Users\\Srivatsan\\.gradle\\daemon\\8.13\\com.example.urbanfix.app-main-46:\\drawable\\bg_primary_gradient.xml"
+    },
+    {
+        "merged": "C:\\Users\\Srivatsan\\.gradle\\daemon\\8.13\\com.example.urbanfix.app-debug-44:\\layout_activity_profile.xml.flat",
+        "source": "C:\\Users\\Srivatsan\\.gradle\\daemon\\8.13\\com.example.urbanfix.app-main-46:\\layout\\activity_profile.xml"
+    },
+    {
+        "merged": "com.example.urbanfix.app-debug-44:/layout_activity_home.xml.flat",
+        "source": "com.example.urbanfix.app-main-46:/layout/activity_home.xml"
+    },
+    {
+        "merged": "C:\\Users\\Srivatsan\\.gradle\\daemon\\8.13\\com.example.urbanfix.app-debug-44:\\layout_activity_my_reports.xml.flat",
+        "source": "C:\\Users\\Srivatsan\\.gradle\\daemon\\8.13\\com.example.urbanfix.app-main-46:\\layout\\activity_my_reports.xml"
+    },
+    {
+        "merged": "C:\\Users\\Srivatsan\\.gradle\\daemon\\8.13\\com.example.urbanfix.app-debug-44:\\xml_file_paths.xml.flat",
+        "source": "C:\\Users\\Srivatsan\\.gradle\\daemon\\8.13\\com.example.urbanfix.app-main-46:\\xml\\file_paths.xml"
+    },
+    {
+        "merged": "C:\\Users\\Srivatsan\\.gradle\\daemon\\8.13\\com.example.urbanfix.app-debug-44:\\layout_activity_complaint_detail.xml.flat",
+        "source": "C:\\Users\\Srivatsan\\.gradle\\daemon\\8.13\\com.example.urbanfix.app-main-46:\\layout\\activity_complaint_detail.xml"
+    },
+    {
+        "merged": "com.example.urbanfix.app-debug-44:/layout_activity_complaint_detail.xml.flat",
+        "source": "com.example.urbanfix.app-main-46:/layout/activity_complaint_detail.xml"
+    },
+    {
+        "merged": "C:\\Users\\Srivatsan\\.gradle\\daemon\\8.13\\com.example.urbanfix.app-debug-44:\\layout_activity_register.xml.flat",
+        "source": "C:\\Users\\Srivatsan\\.gradle\\daemon\\8.13\\com.example.urbanfix.app-main-46:\\layout\\activity_register.xml"
+    },
+    {
+        "merged": "C:\\Users\\Srivatsan\\.gradle\\daemon\\8.13\\com.example.urbanfix.app-debug-44:\\layout_activity_home.xml.flat",
+        "source": "C:\\Users\\Srivatsan\\.gradle\\daemon\\8.13\\com.example.urbanfix.app-main-46:\\layout\\activity_home.xml"
+    },
+    {
+        "merged": "C:\\Users\\Srivatsan\\.gradle\\daemon\\8.13\\com.example.urbanfix.app-debug-44:\\layout_activity_report_issue.xml.flat",
+        "source": "C:\\Users\\Srivatsan\\.gradle\\daemon\\8.13\\com.example.urbanfix.app-main-46:\\layout\\activity_report_issue.xml"
+    },
+    {
+        "merged": "C:\\Users\\Srivatsan\\.gradle\\daemon\\8.13\\com.example.urbanfix.app-debug-44:\\drawable_bg_icon_container.xml.flat",
+        "source": "C:\\Users\\Srivatsan\\.gradle\\daemon\\8.13\\com.example.urbanfix.app-main-46:\\drawable\\bg_icon_container.xml"
+    },
+    {
+        "merged": "C:\\Users\\Srivatsan\\.gradle\\daemon\\8.13\\com.example.urbanfix.app-debug-44:\\layout_activity_login.xml.flat",
+        "source": "C:\\Users\\Srivatsan\\.gradle\\daemon\\8.13\\com.example.urbanfix.app-main-46:\\layout\\activity_login.xml"
+    },
+    {
+        "merged": "C:\\Users\\Srivatsan\\.gradle\\daemon\\8.13\\com.example.urbanfix.app-debug-44:\\layout_item_complaint.xml.flat",
+        "source": "C:\\Users\\Srivatsan\\.gradle\\daemon\\8.13\\com.example.urbanfix.app-main-46:\\layout\\item_complaint.xml"
+    }
+]
