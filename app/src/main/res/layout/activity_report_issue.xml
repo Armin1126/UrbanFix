@@ -4,64 +4,38 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#f8f9fa">
+    android:background="#F8F9FA">
 
     <!-- Top App Bar -->
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#ffffff"
-        app:elevation="0dp">
+        android:background="@color/primary"
+        app:liftOnScroll="false"
+        app:elevation="4dp">
 
-        <androidx.appcompat.widget.Toolbar
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="#ffffff">
-            
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:paddingEnd="16dp">
-
-                <ImageView
-                    android:id="@+id/btnBack"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:src="@android:drawable/ic_media_previous"
-                    app:tint="#00685f"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:padding="8dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:layout_marginEnd="8dp"/>
-                
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="UrbanFix"
-                    android:textColor="#00201d"
-                    android:textStyle="bold"
-                    android:textSize="20sp"/>
-                
-                <ImageView
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:src="@android:drawable/ic_menu_camera"
-                    android:background="@drawable/bg_icon_container"
-                    app:tint="#6d7a77"
-                    android:padding="8dp"/>
-            </LinearLayout>
-        </androidx.appcompat.widget.Toolbar>
+            app:navigationIcon="@drawable/arrow_arc_left"
+            app:navigationIconTint="@android:color/white">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="New Report"
+                android:textColor="@android:color/white"
+                android:textStyle="bold"
+                android:textSize="20sp"
+                android:layout_gravity="center"/>
+        </com.google.android.material.appbar.MaterialToolbar>
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:layout_behavior="@string/appbar_scrolling_view_behavior"
-        android:paddingBottom="100dp"
+        android:paddingBottom="32dp"
         android:clipToPadding="false">
 
         <LinearLayout
@@ -70,13 +44,12 @@
             android:orientation="vertical"
             android:padding="24dp">
 
-            <!-- Header Section -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="NEW ENTRY"
-                android:textColor="#00685f"
-                android:textSize="10sp"
+                android:text="HELP YOUR COMMUNITY"
+                android:textColor="#00685F"
+                android:textSize="11sp"
                 android:textStyle="bold"
                 android:letterSpacing="0.1"
                 android:layout_marginBottom="8dp"/>
@@ -84,27 +57,19 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Report\nAn Issue"
-                android:textColor="#191c1d"
-                android:textSize="36sp"
+                android:text="Report An Issue"
+                android:textColor="#191C1D"
+                android:textAppearance="?attr/textAppearanceHeadlineMedium"
                 android:textStyle="bold"
-                android:layout_marginBottom="12dp"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Help us build a better city. Snap a photo and tell us what's wrong."
-                android:textColor="#3d4947"
-                android:textSize="16sp"
                 android:layout_marginBottom="32dp"/>
 
-            <!-- Photo Upload Area -->
+            <!-- Photo Capture UI -->
             <FrameLayout
                 android:id="@+id/layoutCapture"
                 android:layout_width="match_parent"
-                android:layout_height="200dp"
+                android:layout_height="220dp"
                 android:layout_marginBottom="32dp"
-                android:background="#ffffff"
+                android:background="@drawable/bg_dashed_border"
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground">
@@ -116,25 +81,18 @@
                     android:orientation="vertical"
                     android:gravity="center">
                     <ImageView
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:src="@android:drawable/ic_menu_camera"
-                        app:tint="#00685f"
-                        android:layout_marginBottom="12dp"/>
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:src="@drawable/camera"
+                        app:tint="#00685F"
+                        android:layout_marginBottom="16dp"/>
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Upload or Capture"
-                        android:textColor="#191c1d"
+                        android:text="Snap Evidence"
+                        android:textColor="#191C1D"
                         android:textStyle="bold"
-                        android:textSize="16sp"/>
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="JPEG, PNG up to 10MB"
-                        android:textColor="#6d7a77"
-                        android:textSize="12sp"
-                        android:layout_marginTop="4dp"/>
+                        android:textSize="18sp"/>
                 </LinearLayout>
 
                 <ImageView
@@ -145,101 +103,118 @@
                     android:visibility="gone"/>
             </FrameLayout>
 
-            <!-- Category -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="ISSUE CATEGORY"
-                android:textColor="#3d4947"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="8dp"/>
-
-            <Spinner
-                android:id="@+id/spinnerCategory"
+            <!-- Category Dropdown -->
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:background="#ffffff"
-                android:paddingHorizontal="16dp"
+                android:layout_height="wrap_content"
+                android:hint="Issue Category"
+                android:layout_marginBottom="20dp"
+                app:hintTextColor="#00685F"
+                app:boxStrokeColor="@color/primary"
+                app:boxCornerRadiusTopStart="16dp"
+                app:boxCornerRadiusTopEnd="16dp"
+                app:boxCornerRadiusBottomStart="16dp"
+                app:boxCornerRadiusBottomEnd="16dp">
+                <AutoCompleteTextView
+                    android:id="@+id/autoCompleteCategory"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    android:textColor="#000000"
+                    android:textSize="16sp"
+                    android:padding="16dp"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Details Field -->
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Details"
+                app:counterEnabled="true"
+                app:counterMaxLength="500"
+                app:hintTextColor="#00685F"
+                app:boxStrokeColor="@color/primary"
                 android:layout_marginBottom="24dp"
-                android:entries="@array/complaint_categories"/>
+                app:boxCornerRadiusTopStart="16dp"
+                app:boxCornerRadiusTopEnd="16dp"
+                app:boxCornerRadiusBottomStart="16dp"
+                app:boxCornerRadiusBottomEnd="16dp">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etDescription"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top|start"
+                    android:textColor="#000000"
+                    android:textSize="16sp"
+                    android:lines="4"
+                    android:inputType="textMultiLine" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Details -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="DETAILS"
-                android:textColor="#3d4947"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="8dp"/>
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etDescription"
+            <!-- Location Card - UPDATED ICON -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="#ffffff"
-                android:hint="Describe the issue in detail..."
-                android:textColorHint="#9ca3af"
-                android:padding="16dp"
-                android:inputType="textMultiLine"
-                android:lines="4"
-                android:gravity="top|start"
-                android:layout_marginBottom="24dp"/>
-
-            <!-- Location Chip -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:background="#c2ebe3"
-                android:padding="16dp"
-                android:gravity="center_vertical"
+                app:cardBackgroundColor="#C2EBE3"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
                 android:layout_marginBottom="32dp">
-
-                <ImageView
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:src="@android:drawable/ic_dialog_map"
-                    app:tint="#00685f"
-                    android:background="#ffffff"
-                    android:padding="8dp"
-                    android:layout_marginEnd="12dp"/>
-
+                
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="CURRENT LOCATION"
-                        android:textColor="#00685f"
-                        android:textStyle="bold"
-                        android:textSize="10sp"/>
-                    <TextView
-                        android:id="@+id/tvCurrentLocation"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Fetching location..."
-                        android:textColor="#191c1d"
-                        android:textStyle="bold"
-                        android:textSize="14sp"/>
-                </LinearLayout>
+                    android:orientation="horizontal"
+                    android:padding="16dp"
+                    android:gravity="center_vertical">
 
-                <TextView
-                    android:id="@+id/btnChangeLocation"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Get Location"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:background="?attr/selectableItemBackground"
-                    android:textColor="#00685f"
-                    android:textStyle="bold"
-                    android:textSize="12sp"/>
-            </LinearLayout>
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="0dp"
+                        app:cardBackgroundColor="@android:color/white">
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:src="@drawable/map_pin"
+                            app:tint="#00685F"
+                            android:padding="10dp"/>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:layout_marginStart="16dp">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="INCIDENT LOCATION"
+                            android:textColor="#00685F"
+                            android:textStyle="bold"
+                            android:textSize="10sp"/>
+                        <TextView
+                            android:id="@+id/tvCurrentLocation"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Detecting GPS..."
+                            android:textColor="#191C1D"
+                            android:textStyle="bold"
+                            android:textSize="13sp"/>
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnChangeLocation"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Refresh"
+                        android:textSize="12sp"
+                        android:textColor="#00685F" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <!-- Submit Action -->
             <com.google.android.material.button.MaterialButton
@@ -247,25 +222,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="60dp"
                 android:text="Submit Report"
-                android:textAllCaps="false"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                app:cornerRadius="24dp"
-                android:backgroundTint="@null"
-                android:background="@drawable/bg_primary_gradient"
-                app:elevation="8dp"
+                android:textColor="@android:color/white"
+                app:backgroundTint="#00685F"
+                app:cornerRadius="50dp"
+                app:elevation="4dp"
                 app:icon="@android:drawable/ic_menu_send"
-                app:iconTint="#ffffff"
+                app:iconTint="@android:color/white"
                 app:iconGravity="textEnd"
                 android:layout_marginBottom="16dp"/>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="By submitting, you agree to our Terms of Service regarding community reporting."
-                android:textColor="#6d7a77"
-                android:textSize="11sp"
-                android:textAlignment="center"/>
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

@@ -3,10 +3,11 @@ package com.example.urbanfix;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.Query;
@@ -26,6 +27,12 @@ public class MyReportsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_my_reports);
 
+        // 1. Functional Back Button
+        MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        if (toolbar != null) {
+            toolbar.setNavigationOnClickListener(v -> finish());
+        }
+
         recyclerView = findViewById(R.id.recyclerViewMyReports);
         layoutEmptyState = findViewById(R.id.layoutEmptyState);
         
@@ -36,24 +43,22 @@ public class MyReportsActivity extends AppCompatActivity {
             adapter = new ComplaintAdapter(this, complaintList);
             recyclerView.setAdapter(adapter);
 
+            String currentUserId = FirebaseAuth.getInstance().getCurrentUser() != null ? FirebaseAuth.getInstance().getCurrentUser().getUid() : "";
+
             FirebaseFirestore.getInstance().collection("complaints")
+                .whereEqualTo("userId", currentUserId) 
                 .orderBy("timestamp", Query.Direction.DESCENDING)
                 .addSnapshotListener((value, error) -> {
                     if (error != null) {
-                        Toast.makeText(MyReportsActivity.this, "Error loading complaints.", Toast.LENGTH_SHORT).show();
+                        SnackbarHelper.showErrorSnackbar(findViewById(android.R.id.content), "Error: " + error.getMessage());
                         return;
                     }
-
-                    String currentUserId = FirebaseAuth.getInstance().getCurrentUser() != null ? FirebaseAuth.getInstance().getCurrentUser().getUid() : "";
 
                     complaintList.clear();
                     if (value != null) {
                         for (QueryDocumentSnapshot doc : value) {
                             Complaint c = doc.toObject(Complaint.class);
-                            // Filter for Resolved issues specifically for THIS user
-                            if ("Resolved".equalsIgnoreCase(c.getStatus()) && currentUserId.equals(c.getUserId())) {
-                                complaintList.add(c);
-                            }
+                            complaintList.add(c);
                         }
                     }
                     adapter.notifyDataSetChanged();
@@ -70,36 +75,42 @@ public class MyReportsActivity extends AppCompatActivity {
                 });
         }
 
-        // Bottom Navigation Wiring
+        // 2. Wired FAB for My Reports
+        ExtendedFloatingActionButton fabReportIssue = findViewById(R.id.fabReportIssue);
+        if (fabReportIssue != null) {
+            fabReportIssue.setOnClickListener(v -> {
+                startActivity(new Intent(MyReportsActivity.this, ReportIssueActivity.class));
+            });
+        }
+
+        setupBottomNavigation();
+    }
+
+    private void setupBottomNavigation() {
         View navHome = findViewById(R.id.navHome);
         View navReports = findViewById(R.id.navReports);
         View navProfile = findViewById(R.id.navProfile);
-        View navSettings = findViewById(R.id.navSettings);
 
         if (navHome != null) {
             navHome.setOnClickListener(v -> {
-                Intent intent = new Intent(MyReportsActivity.this, HomeActivity.class);
-                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(intent);
+                startActivity(new Intent(this, HomeActivity.class));
                 overridePendingTransition(0, 0);
                 finish();
             });
         }
         
         if (navReports != null) {
-            navReports.setOnClickListener(v -> Toast.makeText(this, "Already on My Reports", Toast.LENGTH_SHORT).show());
+            navReports.setOnClickListener(v -> 
+                SnackbarHelper.showSnackbarAboveBottomNav(findViewById(android.R.id.content), "Already on My Reports", findViewById(R.id.bottom_navigation), true)
+            );
         }
         
         if (navProfile != null) {
             navProfile.setOnClickListener(v -> {
-                Intent intent = new Intent(MyReportsActivity.this, ProfileActivity.class);
-                startActivity(intent);
+                startActivity(new Intent(this, ProfileActivity.class));
                 overridePendingTransition(0, 0);
+                finish();
             });
-        }
-        
-        if (navSettings != null) {
-            navSettings.setOnClickListener(v -> Toast.makeText(this, "Settings screen coming soon!", Toast.LENGTH_SHORT).show());
         }
     }
 }

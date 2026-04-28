@@ -4,19 +4,22 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#f8f9fa">
+    android:background="#F8F9FA">
 
-    <!-- Top App Bar -->
+    <!-- AppBar FIXED: Locked Teal with Profile Icon -->
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#ffffff"
-        app:elevation="0dp">
+        android:background="@color/primary"
+        app:liftOnScroll="false"
+        app:elevation="4dp">
 
-        <androidx.appcompat.widget.Toolbar
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="#ffffff">
+            app:navigationIcon="@android:drawable/ic_media_previous"
+            app:navigationIconTint="@android:color/white">
             
             <LinearLayout
                 android:layout_width="match_parent"
@@ -24,40 +27,27 @@
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
                 android:paddingEnd="16dp">
-
-                <ImageView
-                    android:id="@+id/btnBack"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:src="@android:drawable/ic_media_previous"
-                    app:tint="#00685f"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:padding="8dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:layout_marginEnd="8dp"/>
                 
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="UrbanFix"
-                    android:textColor="#00201d"
+                    android:text="Report Details"
+                    android:textColor="@android:color/white"
                     android:textStyle="bold"
-                    android:textSize="20sp"/>
-                
-                <!-- Profile Image placeholder -->
-                <ImageView
+                    android:textSize="18sp"/>
+
+                <com.google.android.material.imageview.ShapeableImageView
                     android:id="@+id/ivDetailProfile"
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
                     android:src="@android:drawable/ic_menu_myplaces"
-                    android:background="@drawable/bg_icon_container"
-                    app:tint="#6d7a77"
-                    android:scaleType="centerCrop"
-                    android:padding="8dp"/>
+                    app:tint="@color/on_primary"
+                    android:padding="4dp"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearance.UrbanFix.Pill"
+                    android:background="#33FFFFFF"/>
             </LinearLayout>
-        </androidx.appcompat.widget.Toolbar>
+        </com.google.android.material.appbar.MaterialToolbar>
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.core.widget.NestedScrollView
@@ -73,11 +63,13 @@
             android:orientation="vertical"
             android:padding="24dp">
 
-            <!-- Hero Image Place holder -->
-            <FrameLayout
+            <!-- Hero Image with Rounded Corners -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="200dp"
-                android:background="#e1e3e4"
+                android:layout_height="240dp"
+                app:cardCornerRadius="28dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp"
                 android:layout_marginBottom="24dp">
                 
                 <ImageView
@@ -86,262 +78,102 @@
                     android:layout_height="match_parent"
                     android:scaleType="centerCrop"
                     android:src="@android:drawable/ic_menu_gallery"
-                    app:tint="#9ca3af"/>
+                    android:background="#E1E3E4"/>
+            </com.google.android.material.card.MaterialCardView>
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="URGENT"
-                    android:textColor="#370e00"
-                    android:textStyle="bold"
-                    android:textSize="12sp"
-                    android:background="#ffdbce"
-                    android:paddingHorizontal="16dp"
-                    android:paddingVertical="8dp"
-                    android:layout_gravity="bottom|start"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginBottom="16dp"/>
-            </FrameLayout>
-
-            <!-- Tags -->
-            <LinearLayout
+            <!-- Modern Chips Row -->
+            <com.google.android.material.chip.ChipGroup
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="16dp"
+                app:chipSpacingHorizontal="8dp">
                 
-                <TextView
-                    android:id="@+id/tvDetailCategory"
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipDetailStatus"
+                    style="@style/Widget.Material3.Chip.Assist.Elevated"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="ROAD DAMAGE"
-                    android:textColor="#93000a"
-                    android:textStyle="bold"
-                    android:textSize="10sp"
-                    android:background="#ffdad6"
-                    android:paddingHorizontal="16dp"
-                    android:paddingVertical="8dp"
-                    android:layout_marginEnd="8dp"/>
-                
-                <TextView
-                    android:id="@+id/tvDetailStatus"
+                    android:text="STATUS"
+                    android:textColor="#00685F"
+                    app:chipBackgroundColor="#E0F2F1"
+                    app:chipIcon="@android:drawable/checkbox_on_background"
+                    app:chipIconTint="#00685F"/>
+                    
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipDetailCategory"
+                    style="@style/Widget.Material3.Chip.Assist"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="IN PROGRESS"
-                    android:textColor="#456b66"
-                    android:textStyle="bold"
-                    android:textSize="10sp"
-                    android:background="#c2ebe3"
-                    android:paddingHorizontal="16dp"
-                    android:paddingVertical="8dp"/>
-            </LinearLayout>
+                    android:text="CATEGORY"
+                    android:textColor="#3D4947"
+                    app:chipBackgroundColor="#F3F4F5"/>
+            </com.google.android.material.chip.ChipGroup>
 
             <!-- Title -->
             <TextView
                 android:id="@+id/tvDetailTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Severe Pothole on Maple Avenue Crossing"
-                android:textColor="#191c1d"
-                android:textSize="32sp"
+                android:text="Title"
+                android:textColor="#191C1D"
+                android:textSize="28sp"
                 android:textStyle="bold"
+                android:fontFamily="sans-serif-medium"
                 android:layout_marginBottom="16dp"/>
 
-            <!-- Location -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="24dp">
-                
-                <ImageView
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:src="@android:drawable/ic_dialog_map"
-                    app:tint="#6d7a77"
-                    android:layout_marginEnd="8dp"/>
-                
-                <TextView
-                    android:id="@+id/tvDetailLocation"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Loading location..."
-                    android:textColor="#3d4947"
-                    android:textSize="14sp"/>
-            </LinearLayout>
-
-            <!-- Description Card -->
+            <!-- Location Card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="#ffffff"
-                app:cardCornerRadius="24dp"
-                app:cardElevation="2dp"
-                app:strokeWidth="1dp"
-                app:strokeColor="#e7e8e9"
-                app:contentPadding="24dp"
-                android:layout_marginBottom="24dp">
-                
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-                    
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Description"
-                        android:textColor="#191c1d"
-                        android:textSize="18sp"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="16dp"/>
-                    
-                    <TextView
-                        android:id="@+id/tvDetailDescription"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="A large pothole has developed near the pedestrian crossing..."
-                        android:textColor="#3d4947"
-                        android:textSize="14sp"
-                        android:lineSpacingExtra="4dp"/>
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Activity Timeline -->
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardBackgroundColor="#f3f4f5"
-                app:cardCornerRadius="24dp"
+                app:cardBackgroundColor="#F3F4F5"
+                app:cardCornerRadius="16dp"
                 app:cardElevation="0dp"
-                app:contentPadding="24dp"
+                app:strokeWidth="0dp"
                 android:layout_marginBottom="24dp">
-                
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
-                    
+                    android:orientation="horizontal"
+                    android:padding="16dp"
+                    android:gravity="center_vertical">
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@android:drawable/ic_dialog_map"
+                        app:tint="#6D7A77"/>
                     <TextView
+                        android:id="@+id/tvDetailLocation"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Recent Activity"
-                        android:textColor="#191c1d"
-                        android:textSize="18sp"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="24dp"/>
-                    
-                    <!-- Timeline Item 1 -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:layout_marginBottom="16dp">
-                        <View
-                            android:layout_width="10dp"
-                            android:layout_height="10dp"
-                            android:layout_marginTop="4dp"
-                            android:background="#00685f"
-                            android:layout_marginEnd="16dp"/>
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="TODAY, 09:45 AM"
-                                android:textColor="#6d7a77"
-                                android:textSize="10sp"
-                                android:textStyle="bold"/>
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="Assigned to Road Maintenance Crew B"
-                                android:textColor="#191c1d"
-                                android:textSize="14sp"
-                                android:textStyle="bold"
-                                android:layout_marginTop="4dp"/>
-                        </LinearLayout>
-                    </LinearLayout>
-
-                    <!-- Timeline Item 2 -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal">
-                        <View
-                            android:layout_width="10dp"
-                            android:layout_height="10dp"
-                            android:layout_marginTop="4dp"
-                            android:background="#bcc9c6"
-                            android:layout_marginEnd="16dp"/>
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="YESTERDAY, 02:15 PM"
-                                android:textColor="#6d7a77"
-                                android:textSize="10sp"
-                                android:textStyle="bold"/>
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="Complaint verified by Municipal Inspector"
-                                android:textColor="#3d4947"
-                                android:textSize="14sp"
-                                android:layout_marginTop="4dp"/>
-                        </LinearLayout>
-                    </LinearLayout>
+                        android:text="Location Address"
+                        android:textColor="#3D4947"
+                        android:textSize="14sp"
+                        android:layout_marginStart="12dp"
+                        android:fontFamily="sans-serif"/>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+
+            <!-- Description -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Description"
+                android:textColor="#191C1D"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp"/>
+            
+            <TextView
+                android:id="@+id/tvDetailDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Details..."
+                android:textColor="#3D4947"
+                android:textSize="15sp"
+                android:lineSpacingExtra="6dp"
+                android:layout_marginBottom="32dp"/>
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-
-    <!-- Bottom Action Bar (Follow) -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom"
-        android:orientation="horizontal"
-        android:background="#ffffff"
-        android:paddingHorizontal="24dp"
-        android:paddingVertical="16dp"
-        android:elevation="16dp"
-        android:gravity="center_vertical">
-        
-        <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@android:drawable/ic_menu_view"
-            app:tint="#00685f"
-            android:layout_marginEnd="8dp"/>
-        
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="12 others following"
-            android:textColor="#3d4947"
-            android:textStyle="bold"
-            android:textSize="12sp"/>
-        
-        <com.google.android.material.button.MaterialButton
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Follow Update"
-            android:textAllCaps="false"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            app:cornerRadius="16dp"
-            android:backgroundTint="@null"
-            android:background="@drawable/bg_primary_gradient"
-            app:elevation="4dp"/>
-    </LinearLayout>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

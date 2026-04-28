@@ -1,10 +1,18 @@
 package com.example.urbanfix;
 
+import androidx.annotation.Keep;
+import com.google.firebase.firestore.DocumentId;
+import com.google.firebase.firestore.IgnoreExtraProperties;
 import java.io.Serializable;
 
-@com.google.firebase.firestore.IgnoreExtraProperties
+/**
+ * Model class for a Community Complaint.
+ * The @Keep annotation prevents ProGuard from removing these methods during minification.
+ */
+@Keep
+@IgnoreExtraProperties
 public class Complaint implements Serializable {
-    @com.google.firebase.firestore.DocumentId
+    @DocumentId
     private String id;
     private String title;
     private String category;
@@ -15,11 +23,11 @@ public class Complaint implements Serializable {
     private String imageUrl;
     private String locationAddress;
 
-    public Complaint() {
-        // Required empty public constructor for Firestore
-    }
+    /**
+     * Required empty constructor for Firebase Firestore reflection.
+     */
+    public Complaint() {}
 
-    // This constructor is used for creating a new complaint locally before pushing to Firestore
     public Complaint(String title, String category, String description, String status, String userId, String imageUrl, String locationAddress) {
         this.title = title;
         this.category = category;
@@ -31,6 +39,7 @@ public class Complaint implements Serializable {
         this.timestamp = System.currentTimeMillis();
     }
 
+    // Getters and Setters used by Firestore reflection
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
 
